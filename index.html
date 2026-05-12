@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #faf8f3;
+            --rose: #d4a5a5;
+            --blush: #f5e6e3;
+            --gold: #c9a961;
+            --dark: #3d3d3d;
+            --light-gold: #e8dcc8;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 165, 165, 0.2);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--rose);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 165, 165, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: var(--dark);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .birthday-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--rose);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--rose);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--rose);
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--rose);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 165, 165, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--rose), transparent);
+            margin: 4rem 0;
+        }
+
+        /* Grateful Section */
+        .grateful-content {
+            display: grid;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .grateful-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .grateful-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 165, 165, 0.15);
+        }
+
+        .grateful-item h3 {
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--rose), transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 55%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--gold);
+            border: 4px solid var(--cream);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.1);
+        }
+
+        .timeline-content h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        /* Wishes */
+        .wishes-grid {
+            display: grid;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, var(--blush), white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(212, 165, 165, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 165, 165, 0.15);
+        }
+
+        .wish-card p {
+            font-size: 1.1rem;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Dream Dates */
+        .date-idea {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--rose);
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .date-idea h3 {
+            color: var(--rose);
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Letter Section */
+        .letter {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            border: 2px solid var(--light-gold);
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(212, 165, 165, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .letter p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--dark);
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--rose);
+        }
+
+        /* Interactive Quiz */
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.1);
+            display: none;
+        }
+
+        .quiz-question.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .quiz-question h3 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            border: 2px solid var(--light-gold);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            text-align: left;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .quiz-option:hover {
+            background: var(--blush);
+            border-color: var(--rose);
+        }
+
+        .quiz-option.selected {
+            background: var(--rose);
+            color: white;
+            border-color: var(--rose);
+        }
+
+        .quiz-nav {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .quiz-nav button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--gold);
+            color: white;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .quiz-nav button:hover {
+            background: var(--rose);
+        }
+
+        .quiz-progress {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--rose);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                width: 100%;
+                margin-left: 0 !important;
+                text-align: left;
+                padding-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .section-divider {
+                margin: 3rem 0;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .letter {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#grateful">Grateful</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#wishes">Wishes</a></li>
+            <li><a href="#dates">Date Ideas</a></li>
+            <li><a href="#letter">Letter</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="birthday-badge">✨ HAPPY BIRTHDAY ✨</div>
+            <h1>Happy Birthday</h1>
+            <p>To someone who's already made this week unforgettable</p>
+            <a href="#grateful" class="cta-button">Begin</a>
+        </div>
+    </section>
+
+    <!-- Grateful Section -->
+    <section id="grateful">
+        <h2>Why I'm Grateful For You</h2>
+        <div class="grateful-content">
+            <div class="grateful-item">
+                <h3>Your Laugh</h3>
+                <p>I could listen to you laugh for hours. There's something about it that instantly makes everything feel lighter and warmer.</p>
+            </div>
+            <div class="grateful-item">
+                <h3>Your Kindness</h3>
+                <p>The way you listen, the way you care about what I think—even though we just met, you make me feel genuinely seen.</p>
+            </div>
+            <div class="grateful-item">
+                <h3>Your Authenticity</h3>
+                <p>You're refreshingly real. No pretense, no games—just genuine conversation that feels rare and special.</p>
+            </div>
+            <div class="grateful-item">
+                <h3>How You Make Me Feel</h3>
+                <p>You've somehow made these past few days feel significant. Waking up to messages from you has become my favorite part of each day.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Story Section -->
+    <section id="story">
+        <h2>Our Story So Far</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Last Week</h3>
+                    <p>A chance encounter online that felt less like chance and more like luck. One moment that changed everything.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>First Conversations</h3>
+                    <p>Hours of conversations that didn't feel long at all. Learning about you felt like discovering something I didn't know I was looking for.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>First Smiles</h3>
+                    <p>Laughing together despite the distance. Realizing that proximity doesn't determine connection.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Your Birthday</h3>
+                    <p>Celebrating someone who's already become important to me. Here's to you, and to what comes next.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Wishes Section -->
+    <section id="wishes">
+        <h2>Birthday Wishes</h2>
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <p>May this year bring you as much joy as you've already brought into my life.</p>
+            </div>
+            <div class="wish-card">
+                <p>I hope you celebrate yourself today the way I already celebrate you.</p>
+            </div>
+            <div class="wish-card">
+                <p>Here's to your dreams, your laughter, and all the amazing things you're yet to discover about yourself.</p>
+            </div>
+            <div class="wish-card">
+                <p>Thank you for existing. The world is brighter with you in it.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Dream Dates Section -->
+    <section id="dates">
+        <h2>Things I Want To Do With You</h2>
+        <div class="date-idea">
+            <h3>🎬 Movie Night Together</h3>
+            <p>Pick the same film, sync it up, and watch it together over a video call. I want to hear your thoughts, see your reactions, and feel connected despite the miles.</p>
+        </div>
+        <div class="date-idea">
+            <h3>🎮 Game Challenge</h3>
+            <p>Find a game we can play together—maybe something competitive, maybe something silly. I want to laugh at you losing (and you can laugh at me too).</p>
+        </div>
+        <div class="date-idea">
+            <h3>☕ Morning Coffee Dates</h3>
+            <p>Start our days together even from a distance. No agenda, just coffee and conversation as the world wakes up around us.</p>
+        </div>
+        <div class="date-idea">
+            <h3>📚 Book or Podcast Club</h3>
+            <p>Read or listen to the same thing and then dive deep into discussing it. I want to know what you think, what moves you, what makes you curious.</p>
+        </div>
+        <div class="date-idea">
+            <h3>🎵 Playlist Exchange</h3>
+            <p>Create playlists for each other and listen to them. Music that reminds you of me, songs that make you feel a certain way. I want into your world like this.</p>
+        </div>
+        <div class="date-idea">
+            <h3>✈️ Meeting In Person</h3>
+            <p>Eventually, I want to sit across from you, not through a screen. To know what it feels like to be in the same room. This is the dream date that means the most.</p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Letter Section -->
+    <section id="letter">
+        <h2>A Letter to You</h2>
+        <div class="letter">
+            <p>Hey,</p>
+            <p>I'm not sure how to put this into words without sounding like I'm rushing or being too much, but I'm going to try.</p>
+            <p>A week ago, I didn't know you existed. Now I can't imagine my days without hearing from you. That's wild to me, but it also feels true.</p>
+            <p>There's something special about you. It's in the way you listen, the way you laugh, the way you make me feel like my thoughts actually matter. Distance usually feels like an obstacle, but with you, it feels less significant than the connection we've already started building.</p>
+            <p>Today is your birthday, and I wanted you to know: I see you. I appreciate you. And I'm genuinely excited about getting to know you more—whether it's through more late-night conversations, video calls, or eventually meeting in person and discovering what it's like to share the same space.</p>
+            <p>Thank you for being you. Thank you for taking a chance on someone you met online. Thank you for making this week unforgettable.</p>
+            <p>Here's to you, and to whatever comes next for us.</p>
+            <div class="signature">With genuine care,<br>Someone who already cares about you</div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz">
+        <h2>How Well Do You Know Me?</h2>
+        <div class="quiz-container">
+            <div class="quiz-progress">
+                <span id="question-number">1</span> / <span id="total-questions">5</span>
+            </div>
+            <div class="quiz-question active">
+                <h3>What's my favorite way to spend free time?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="0">Reading or getting lost in books</div>
+                    <div class="quiz-option" data-answer="1">Exploring new places</div>
+                    <div class="quiz-option" data-answer="2">Creating or making things</div>
+                    <div class="quiz-option" data-answer="3">I'm not sure yet, but I want to find out</div>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <h3>What's something that always makes me smile?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="0">Dumb jokes</div>
+                    <div class="quiz-option" data-answer="1">Someone being genuinely kind</div>
+                    <div class="quiz-option" data-answer="2">A good conversation</div>
+                    <div class="quiz-option" data-answer="3">Any of these</div>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <h3>What's something I dream about doing?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="0">Traveling the world</div>
+                    <div class="quiz-option" data-answer="1">Making a real difference</div>
+                    <div class="quiz-option" data-answer="2">Finding genuine connection</div>
+                    <div class="quiz-option" data-answer="3">I'm learning your dreams</div>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <h3>What trait do I value most in others?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="0">Honesty</div>
+                    <div class="quiz-option" data-answer="1">Kindness</div>
+                    <div class="quiz-option" data-answer="2">Authenticity</div>
+                    <div class="quiz-option" data-answer="3">All of the above</div>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <h3>How do I feel about long-distance?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="0">It's temporary if it's meant to be</div>
+                    <div class="quiz-option" data-answer="1">Distance is just a number</div>
+                    <div class="quiz-option" data-answer="2">If someone is worth it, distance doesn't matter</div>
+                    <div class="quiz-option" data-answer="3">I'm willing to see where this goes</div>
+                </div>
+            </div>
+
+            <div class="quiz-nav">
+                <button id="prev-btn" onclick="changeQuestion(-1)">← Previous</button>
+                <button id="next-btn" onclick="changeQuestion(1)">Next →</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentQuestion = 0;
+        const totalQuestions = document.querySelectorAll('.quiz-question').length;
+        document.getElementById('total-questions').textContent = totalQuestions;
+
+        function updateQuestion() {
+            document.querySelectorAll('.quiz-question').forEach((q, index) => {
+                q.classList.remove('active');
+                if (index === currentQuestion) q.classList.add('active');
+            });
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            document.getElementById('prev-btn').style.display = currentQuestion === 0 ? 'none' : 'inline-block';
+            document.getElementById('next-btn').textContent = currentQuestion === totalQuestions - 1 ? 'Finish' : 'Next →';
+        }
+
+        function changeQuestion(direction) {
+            currentQuestion += direction;
+            if (currentQuestion < 0) currentQuestion = 0;
+            if (currentQuestion >= totalQuestions) currentQuestion = totalQuestions - 1;
+            updateQuestion();
+        }
+
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        updateQuestion();
+
+        // Smooth scroll navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
